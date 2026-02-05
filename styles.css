@@ -1,0 +1,113 @@
+:root{
+  --bg:#0f1724;
+  --panel:#0b1220;
+  --accent:#00bcd4;
+  --muted:#9aa7b2;
+  --btn:#111827;
+  --btn-hover:#172033;
+  --equal:#ff9f1c;
+  --glass: rgba(255,255,255,0.03);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:linear-gradient(180deg,#071226 0%, #061022 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  color:#e6eef3;
+}
+
+.calculator{
+  width:380px;
+  max-width:95vw;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:14px;
+  box-shadow: 0 10px 30px rgba(3,6,23,0.7);
+  padding:18px;
+  border:1px solid rgba(255,255,255,0.03);
+}
+
+.calc-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+}
+.calc-header h1{
+  font-size:16px;
+  margin:0;
+  color:var(--muted);
+  font-weight:600;
+}
+.mode label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.mode input{width:16px;height:16px}
+
+.display{
+  background:var(--glass);
+  padding:12px;
+  border-radius:8px;
+  margin-bottom:12px;
+  min-height:72px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.history{
+  color:rgba(255,255,255,0.45);
+  font-size:13px;
+  min-height:18px;
+  text-align:right;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+.screen{
+  border:0;
+  background:transparent;
+  color:#fff;
+  font-size:26px;
+  text-align:right;
+  font-weight:600;
+  outline:none;
+  margin-top:6px;
+}
+
+.buttons{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:10px;
+}
+
+.btn{
+  padding:14px 10px;
+  border-radius:10px;
+  background:linear-gradient(180deg,var(--btn),var(--btn-hover));
+  border:1px solid rgba(255,255,255,0.03);
+  color:var(--muted);
+  font-size:16px;
+  cursor:pointer;
+  user-select:none;
+  transition:transform .06s ease, box-shadow .06s;
+}
+.btn:active{transform:translateY(1px)}
+.btn.op{background:linear-gradient(180deg,#0f1724,#0b1520); color:#fff}
+.btn.func{background:linear-gradient(180deg,#0b1220,#081521); color:#cfeff6}
+.btn.sci{background:linear-gradient(180deg,#071326,#092132); color:#bfe6ea}
+.btn.num{background:linear-gradient(180deg,#091221,#061424); color:#e6eef3}
+.btn.equals{
+  grid-column: span 1;
+  background:linear-gradient(180deg,var(--equal),#ff7f1b);
+  color:#08202a;
+  font-weight:700;
+}
+.extra{grid-column: span 1; font-size:13px}
+
+@media (min-width:480px){
+  .btn.equals{grid-row: span 2; align-self:stretch}
+}
+.credits{margin-top:10px;text-align:center;color:var(--muted);font-size:12px}

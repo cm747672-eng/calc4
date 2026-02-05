@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Scientific Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="calculator" role="application" aria-label="Scientific calculator">
+    <header class="calc-header">
+      <h1>Scientific Calculator</h1>
+      <div class="mode">
+        <label>
+          <input id="angleToggle" type="checkbox" />
+          Degrees
+        </label>
+      </div>
+    </header>
+
+    <section class="display">
+      <div id="history" class="history" aria-hidden="true"></div>
+      <input id="screen" class="screen" type="text" inputmode="none" aria-label="Calculator display" readonly />
+    </section>
+
+    <section class="buttons" role="group" aria-label="Calculator buttons">
+      <!-- Row 1 -->
+      <button class="btn func" data-action="clear">AC</button>
+      <button class="btn func" data-action="back">⌫</button>
+      <button class="btn func" data-action="percent">%</button>
+      <button class="btn op" data-value="/">÷</button>
+
+      <!-- Row 2 -->
+      <button class="btn func" data-value="(">(</button>
+      <button class="btn func" data-value=")">)</button>
+      <button class="btn func" data-action="square">x²</button>
+      <button class="btn op" data-value="*">×</button>
+
+      <!-- Row 3 -->
+      <button class="btn func" data-action="factorial">n!</button>
+      <button class="btn func" data-action="pow">^</button>
+      <button class="btn func" data-action="sqrt">√</button>
+      <button class="btn op" data-value="-">−</button>
+
+      <!-- Row 4 -->
+      <button class="btn sci" data-value="sin(">sin</button>
+      <button class="btn sci" data-value="cos(">cos</button>
+      <button class="btn sci" data-value="tan(">tan</button>
+      <button class="btn op" data-value="+">+</button>
+
+      <!-- Row 5 -->
+      <button class="btn num" data-value="7">7</button>
+      <button class="btn num" data-value="8">8</button>
+      <button class="btn num" data-value="9">9</button>
+      <button class="btn func" data-action="pi">π</button>
+
+      <!-- Row 6 -->
+      <button class="btn num" data-value="4">4</button>
+      <button class="btn num" data-value="5">5</button>
+      <button class="btn num" data-value="6">6</button>
+      <button class="btn func" data-value="e" title="Euler's number">e</button>
+
+      <!-- Row 7 -->
+      <button class="btn num" data-value="1">1</button>
+      <button class="btn num" data-value="2">2</button>
+      <button class="btn num" data-value="3">3</button>
+      <button class="btn func" data-action="ln">ln</button>
+
+      <!-- Row 8 -->
+      <button class="btn num" data-value="0">0</button>
+      <button class="btn num" data-value=".">.</button>
+      <button class="btn func" data-action="neg">+/-</button>
+      <button id="equals" class="btn equals" data-action="equals">=</button>
+
+      <!-- Row 9: Extra functions -->
+      <button class="btn extra" data-action="log">log (10)</button>
+      <button class="btn extra" data-action="exp">exp</button>
+      <button class="btn extra" data-action="abs">abs</button>
+      <button class="btn extra" data-action="pi2">Rand</button>
+    </section>
+
+    <footer class="credits">
+      <small>Uses JavaScript Math functions. Trigonometry follows current mode (Degrees toggle).</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
